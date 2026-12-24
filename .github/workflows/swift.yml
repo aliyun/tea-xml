@@ -22,10 +22,10 @@ jobs:
       matrix:
         include:
           - os: macos-15-intel
-            swift_version: "5.9"
+            swift_version: "5.9.0"
             name: Swift 5.9 on macos-15
           - os: macos-15-intel
-            swift_version: "5.10"
+            swift_version: "5.10.0"
             name: Swift 5.10 on macos-15
           - os: macos-15-intel
             xcode_select: /Applications/Xcode_16.app/Contents/Developer
