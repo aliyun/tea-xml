@@ -185,7 +185,7 @@ jobs:
     steps:
     - uses: actions/checkout@v3
     - name: Set up Python ${{ matrix.python-version }}
-      uses: actions/setup-python@v2
+      uses: actions/setup-python@v6
       with:
         python-version: ${{ matrix.python-version }}
     - name: Install dependencies
@@ -241,6 +241,9 @@ jobs:
         cd ts
         npm install --package-lock=false
         npm install --no-save --package-lock=false @types/node@14.18.63
+        if [ "$(node -p 'process.versions.node.split(".")[0]')" -lt 18 ]; then
+          npm install --no-save --package-lock=false sax@1.4.4
+        fi
         npm run build
 
     - name: Test
