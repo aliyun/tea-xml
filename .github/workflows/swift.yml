@@ -21,22 +21,22 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: macos-15
+          - os: macos-15-intel
             swift_version: "5.9"
             name: Swift 5.9 on macos-15
-          - os: macos-15
+          - os: macos-15-intel
             swift_version: "5.10"
             name: Swift 5.10 on macos-15
-          - os: macos-15
+          - os: macos-15-intel
             xcode_select: /Applications/Xcode_16.app/Contents/Developer
             name: Swift 6.0 (Xcode 16.0) on macos-15
-          - os: macos-15
+          - os: macos-15-intel
             xcode_select: /Applications/Xcode_16.4.app/Contents/Developer
             name: Swift 6.1 (Xcode 16.4) on macos-15
-          - os: macos-15
+          - os: macos-15-intel
             xcode_select: /Applications/Xcode_26.0.1.app/Contents/Developer
             name: Swift 6.2 (Xcode 26.0.1) on macos-15
-          - os: macos-26
+          - os: macos-26-intel
             xcode_select: /Applications/Xcode_26.6.app/Contents/Developer
             name: Swift 6.3 (Xcode 26.6) on macos-26
           - os: xcode-27
@@ -83,7 +83,7 @@ jobs:
 
   coverage:
     name: Swift source coverage
-    runs-on: macos-15
+    runs-on: macos-15-intel
     steps:
     - uses: actions/checkout@v4
     - name: Select Xcode
