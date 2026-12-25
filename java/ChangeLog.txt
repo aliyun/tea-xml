@@ -1,3 +1,7 @@
+2026-12-24 Version: 0.1.8
+1. Exclude six optional dependencies of dom4j 2.0.3 (pull-parser, xpp3, stax-api, jaxb-api, xsdlib, and jaxen) to prevent SAX parser SPI conflicts that can cause Tomcat startup failures.
+2. Keep production Java code and public APIs unchanged.
+
 2026-09-18 Version: 0.1.7
 1. Upgrade optional tea dependency to 1.4.2 (okhttp 4.12.0) to clear SCA noise from tea 1.2.8 / okhttp 3.12.13.
 2. Migrate publish plugin to Maven Central Portal (central-publishing-maven-plugin).

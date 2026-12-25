@@ -99,7 +99,7 @@ jobs:
     - name: Setup java
       uses: actions/setup-java@v4
       with:
-        distribution: temurin
+        distribution: corretto
         java-version: ${{ matrix.java }}
     - name: Build with Maven
       run: cd java && mvn test
@@ -176,7 +176,7 @@ jobs:
         fail_ci_if_error: ${{ github.actor != 'dependabot[bot]' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) }}
 
   build-python:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       matrix:
         python-version: ["3.8", "3.9", "3.10", "3.11", "3.12"]
@@ -185,7 +185,7 @@ jobs:
     steps:
     - uses: actions/checkout@v3
     - name: Set up Python ${{ matrix.python-version }}
-      uses: actions/setup-python@v2
+      uses: actions/setup-python@v6
       with:
         python-version: ${{ matrix.python-version }}
     - name: Install dependencies
@@ -241,6 +241,9 @@ jobs:
         cd ts
         npm install --package-lock=false
         npm install --no-save --package-lock=false @types/node@14.18.63
+        if [ "$(node -p 'process.versions.node.split(".")[0]')" -lt 18 ]; then
+          npm install --no-save --package-lock=false sax@1.4.4
+        fi
         npm run build
 
     - name: Test
